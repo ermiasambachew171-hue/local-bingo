@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1626" />
+<title>Ethio Bingo · ኢትዮ ቢንጎ</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <button id="btn-menu" class="icon-btn" aria-label="Menu">☰</button>
+    <div class="brand">
+      <span class="brand-name">ETHIO BINGO</span>
+      <span class="brand-sub">ኢትዮ ቢንጎ</span>
+    </div>
+    <button id="balance-pill" class="balance-pill" aria-label="Wallet">
+      <span class="coin">🪙</span><span id="balance-val">ETB 0.00</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- ===================== LOBBY ===================== -->
+    <section class="screen active" id="screen-lobby">
+      <div class="lobby-hero">
+        <div class="lobby-title">Please Choose Your Stake</div>
+        <div class="lobby-sub">የዕጣ መጠንዎን ይምረጡ · Live US-75 Bingo</div>
+      </div>
+
+      <div class="room-table">
+        <div class="room-head">
+          <span class="c-bonus">Bonus</span>
+          <span class="c-stake">Stake</span>
+          <span class="c-active">Active</span>
+          <span class="c-win">Possible Win</span>
+          <span class="c-join">Join</span>
+        </div>
+        <div id="room-list"></div>
+      </div>
+
+      <div class="lobby-footer">
+        <button class="link-btn" id="btn-howto">📖 How to play</button>
+        <button class="link-btn" id="btn-rules-patterns">🎯 Patterns</button>
+      </div>
+      <div class="disclaimer">Demo game · no real money · 18+ play responsibly</div>
+    </section>
+
+    <!-- ===================== CARD PICKER ===================== -->
+    <section class="screen" id="screen-cards">
+      <div class="cards-top">
+        <button class="icon-btn back-btn" id="btn-cards-back" aria-label="Back">‹</button>
+        <div class="cards-countdown" id="cards-countdown">0:15</div>
+        <div class="per-card" id="per-card-label">10 Birr Per Card</div>
+      </div>
+
+      <div class="sel-bar">
+        <div class="sel-info"><b id="sel-count">0</b> card(s) · <b id="sel-total">0 birr</b></div>
+        <div class="sel-hint">Tap numbers to pick your cartela · max 4</div>
+      </div>
+
+      <div class="card-grid" id="card-grid"></div>
+
+      <div class="cards-actions">
+        <button class="btn ghost" id="btn-random">🎲 Random</button>
+        <button class="btn ghost" id="btn-clear">Clear</button>
+        <button class="btn primary" id="btn-play" disabled>Play · <span id="play-cost">0</span> birr</button>
+      </div>
+    </section>
+
+    <!-- ===================== GAME ===================== -->
+    <section class="screen" id="screen-game">
+      <div class="stats-row">
+        <div class="stat"><span class="stat-label">Derash</span><span class="stat-val gold" id="stat-derash">0</span></div>
+        <div class="stat"><span class="stat-label">Players</span><span class="stat-val" id="stat-players">0</span></div>
+        <div class="stat"><span class="stat-label">Stake</span><span class="stat-val" id="stat-stake">0</span></div>
+        <div class="stat"><span class="stat-label">Call</span><span class="stat-val" id="stat-call">0/75</span></div>
+        <button class="stat auto-stat" id="btn-auto"><span class="stat-label">Auto</span><span class="stat-val" id="auto-state">ON</span></button>
+      </div>
+
+      <div class="game-top">
+        <div class="round-id" id="round-id">Round –</div>
+        <button class="leave-btn" id="btn-leave">✕ Leave round</button>
+      </div>
+
+      <div class="call-area">
+        <div class="current-call" id="current-call">
+          <div class="ball" id="cur-ball">–</div>
+          <div class="ball-meta">
+            <span class="ball-letter" id="cur-letter">•</span>
+            <span class="ball-num" id="cur-num">–</span>
+          </div>
+        </div>
+        <div class="recent-calls" id="recent-calls"></div>
+      </div>
+
+      <div class="game-layout">
+        <div class="master-board-wrap">
+          <div class="board-title">Master Board <span>1–75</span></div>
+          <div class="master-board" id="master-board"></div>
+        </div>
+        <div class="player-cards" id="player-cards"></div>
+      </div>
+
+      <div class="game-actions">
+        <div class="fairness" id="fairness" title="Provably-fair seed hash">seed –</div>
+        <button class="bingo-btn" id="btn-bingo" disabled>BINGO!</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- drawer -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-avatar">🎱</div>
+      <div>
+        <div class="drawer-title">Ethio Bingo</div>
+        <div class="drawer-sub" id="drawer-user">ተጫዋች · Player</div>
+      </div>
+    </div>
+    <nav class="drawer-nav">
+      <button data-action="howto">📖 How to play</button>
+      <button data-action="wallet">👛 Wallet</button>
+      <button data-action="players">👥 Players</button>
+      <button data-action="settings">⚙️ Settings</button>
+    </nav>
+    <div class="drawer-foot">Demo · Play responsibly · 18+</div>
+  </aside>
+
+  <!-- modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+  <canvas id="confetti"></canvas>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "ethio-bingo",
+  "version": "1.0.0",
+  "description": "Ethio Bingo (ኢትዮ ቢንጎ) — a live US-75 ball bingo demo inspired by the Ethiopian Telegram bingo games.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "private": true
+}
